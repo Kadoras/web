@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kadora's Embroidery</title>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyB1YBrbzsvdvAw2N2YvoYt1tdoRe57XePM",
+      authDomain: "kadoras-kathleen.firebaseapp.com",
+      projectId: "kadoras-kathleen",
+      storageBucket: "kadoras-kathleen.appspot.com",
+      messagingSenderId: "74322004637",
+      appId: "1:74322004637:web:6ed0772ad0927656062274",
+      measurementId: "G-MTYS6G1BJV"
+    };
+
+    const app = firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+  </script>
+
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      margin: 0;
+      background-color: #fce4ec;
+      color: #4a4a4a;
+    }
+    .logo-section, .hero, .nav, .content {
+      text-align: center;
+      padding: 20px;
+    }
+    .nav {
+      background-color: #d81b60;
+    }
+    .nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .content {
+      background-color: white;
+      margin: 20px auto;
+      padding: 25px;
+      max-width: 800px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background-color: #d81b60;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      width: 100%;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #c2185b;
+    }
+    .map-container iframe {
+      width: 100%;
+      height: 300px;
+      border: 0;
+      border-radius: 10px;
+    }
+    #signupMessage, #profileMessage, #reviewMessage, #purchaseMessage {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<header class="logo-section">
+  <img src="YOUR_LOGO_URL_HERE" alt="Kadora's Embroidery Logo" class="logo">
+</header>
+
+<section class="hero">
+  <h1>Kadora's Embroidery</h1>
+  <p>"Only products made by us and our hearts"<br><span>ESTD since 2024</span></p>
+</section>
+
+<nav class="nav">
+  <a href="#about">About</a>
+  <a href="#seasonal">Seasonal</a>
+  <a href="#shop">Shop</a>
+  <a href="#contact">Contact</a>
+  <a href="#location">Location</a>
+  <a href="#signup">Sign Up</a>
+</nav>
+
+<section class="content" id="about">
+  <h2>About Us</h2>
+  <p>We specialize in personalized embroidery—T-shirts, keychains, and more. Just contact us and let us know!</p>
+</section>
+
+<section class="content" id="seasonal">
+  <h2>What's Going On This Season</h2>
+  <p>🎃 Halloween specials: handmade earrings and flannel shirts with embroidered patches.  
+  Available at <a href="https://www.whodoyou.com/biz/1035331/fletchers-farm-hartsville-sc" target="_blank">Fletcher’s Farm</a>.</p>
+</section>
+
+<section class="content" id="contact">
+  <h2>Contact Us</h2>
+  <p>Email: <a href="mailto:kadorakatleen24@gmail.com">kadorakatleen24@gmail.com</a></p>
+  <p>Instagram: <a href="https://www.instagram.com/kado.ras2024/" target="_blank">@kado.ras2024</a></p>
+  <p>Facebook: <a href="https://www.facebook.com/profile.php?id=61562703164977" target="_blank">Kadora’s</a></p>
+  <p>YouTube: <a href="https://www.youtube.com/@Kadoras24" target="_blank">@Kadoras24</a></p>
+</section>
+
+<section class="content" id="location">
+  <h2>Our Location</h2>
+  <div class="map-container">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!..." allowfullscreen loading="lazy"></iframe>
+  </div>
+</section>
+
+<section class="content" id="signup">
+  <h2>Become a Member</h2>
+  <form id="signupForm">
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <button type="submit">Sign Up</button>
+    <p id="signupMessage"></p>
+  </form>
+</section>
+
+<section class="content" id="welcome" style="display:none;">
+  <h2>Welcome Back!</h2>
+  <p id="userEmail"></p>
+</section>
+
+<section class="content" id="profile" style="display:none;">
+  <h2>Your Profile</h2>
+  <form id="profileForm">
+    <input type="text" id="displayName" placeholder="Display Name">
+    <textarea id="bio" placeholder="Short Bio"></textarea>
+    <button type="submit">Save Profile</button>
+    <p id="profileMessage"></p>
+  </form>
+</section>
+
+<section class="content" id="reviews" style="display:none;">
+  <h2>Leave a Review</h2>
+  <form id="reviewForm">
+    <textarea id="reviewText" placeholder="Write your review..."></textarea>
+    <button type="submit">Submit Review</button>
+    <p id="reviewMessage"></p>
+  </form>
+</section>
+
+<section class="content" id="shop" style="display:none;">
+  <h2>Shop</h2>
+  <p>🎁 Handmade earrings - $15</p>
+  <button id="buyButton">Buy Now</button>
+  <p id="purchaseMessage"></p>
+</section>
+
+<script>
+  auth.onAuthStateChanged((user) => {
+    if (user) {
+      document.getElementById("welcome").style.display = "block";
+      document.getElementById("userEmail").innerText = "Logged in as: " + user.email;
+      document.getElementById("profile").style.display = "block";
+      document.getElementById("reviews").style.display = "block";
+      document.getElementById("shop").style.display = "block";
+    }
+  });
+
+  document.getElementById("signupForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    auth.createUserWithEmailAndPassword(email, password)
+      .then(() => {
+        document.getElementById("signupForm").style.display = "none";
+        document.getElementById("signupMessage").innerText = "Sign-up successful!";
+      })
+      .catch((error) => {
+        document.getElementById("signupMessage").innerText = error.message;
+      });
+  });
+
+  document.getElementById("profileForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const displayName = document.getElementById("displayName").value;
+    const bio = document.getElementById("bio").value;
+    const user = auth.currentUser;
+
+    db.collection("profiles").doc(user.uid).set({
+      displayName: displayName,
+      bio: bio,
+      email: user.email
+    }).then(() => {
+      document.getElementById("profileMessage").innerText = "Profile saved!";
+    });
+  });
+
+  document.getElementById("reviewForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const review = document.getElementById("reviewText").value;
+    const user = auth.current
